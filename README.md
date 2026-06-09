@@ -207,6 +207,7 @@ npm run setup:validate    # Check the template structure
 npm run validate:docs     # Check the docs layer
 npm run validate:agents   # Check agent docs and guidance
 npm run validate:mcp      # Check MCP configuration
+npm run mcp:sample        # Prove MCP request/response path is working
 npm run validate:its      # Validate intelligent testing docs + agent/skill boundaries
 ```
 

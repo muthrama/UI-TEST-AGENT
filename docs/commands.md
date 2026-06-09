@@ -22,6 +22,8 @@
 - `npm run test:sample` - run the built-in starter test only
 - `npm run test:debug` - Playwright debug mode
 - `npm run test:ui` - Playwright UI mode
+- `npm run mcp:sample` - run one real MCP initialize/list/call flow
+- `npm run compare:local-vs-mcp` - compare one local test run against MCP flow timing
 
 ## Reporting
 

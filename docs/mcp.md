@@ -22,3 +22,18 @@ Do not make write/mutation tools part of the default workflow.
 ## Guidance
 
 If a project does not need MCP, leave the placeholder config empty or remove it.
+
+## Quick MCP Run Validation
+
+Use these commands to prove MCP is not only configured but actually handling tool calls:
+
+```bash
+npm run validate:mcp      # config-level validation
+npm run mcp:sample        # initialize + tools/list + one tools/call
+```
+
+To compare one local test run against MCP flow timing:
+
+```bash
+npm run compare:local-vs-mcp
+```

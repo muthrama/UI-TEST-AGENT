@@ -15,6 +15,8 @@
     "validate:mcp": "node scripts/validate-template.js --mcp",
     "validate:its": "node scripts/validate-template.js --agents --docs",
     "verify:architecture": "npm run validate:all && npm run validate:agents && npm run validate:its && npm run test:sample",
+    "mcp:sample": "node scripts/mcp-sample-run.js",
+    "compare:local-vs-mcp": "node -e \"const cp=require('child_process');const r=(c)=>cp.execSync(c,{stdio:'pipe'}).toString();const a=r('npm run test:sample').match(/\\((\\d+(?:\\.\\d+)?)s\\)/);const local=a?Math.round(parseFloat(a[1])*1000):null;const m=r('npm run mcp:sample').match(/MCP_WALL_MS=(\\d+)/);const mcp=m?Number(m[1]):null;console.log('LOCAL_TEST_MS='+local);console.log('MCP_FLOW_MS='+mcp);\"",
     "test": "playwright test --reporter=html",
     "test:quick": "playwright test --reporter=line",
     "test:sample": "playwright test tests/sample/sample.spec.ts --reporter=line",
