@@ -1,0 +1,85 @@
+{
+  "MCP.servers": {
+    "playwright-fusion": {
+      "command": "node",
+      "args": [
+        "mcp/servers/hybrid.js"
+      ],
+      "env": {
+        "FUSION_BASE_URL": "https://fusion.ci.fusion-dev.net"
+      }
+    }
+  },
+  "github.copilot.enable": {
+    "*": true,
+    "yaml": true,
+    "plaintext": false,
+    "markdown": true,
+    "typescript": true
+  },
+  "github.copilot.agent.additionalAgents": [
+    "playwright-test-healer",
+    "playwright-test-generator",
+    "playwright-test-planner"
+  ],
+  "github.copilot.chat.agents": [
+    {
+      "name": "playwright-test-healer",
+      "description": "Fix failing Playwright tests"
+    },
+    {
+      "name": "playwright-test-generator",
+      "description": "Generate new Playwright tests"
+    },
+    {
+      "name": "playwright-test-planner",
+      "description": "Plan test coverage"
+    }
+  ],
+  "playwright.reuseBrowser": false,
+  "playwright.showTrace": false,
+  "playwright.testRunProfile.config": "playwright.config.ts",
+  "playwright.testRunProfile.configs": [
+    {
+      "label": "Chromium",
+      "configFile": "playwright.config.ts",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "label": "All Browsers",
+      "configFile": "playwright.config.ts"
+    }
+  ],
+  "playwright.env": {
+    "PWTEST_HEADED": "true"
+  },
+  "typescript.preferences.includePackageJsonAutoImports": "auto",
+  "testing.automaticallyOpenPeekView": "never",
+  "testing.openTesting": "neverOpen",
+  "testing.followSymlinks": true,
+  "files.associations": {
+    "*.spec.ts": "typescript",
+    "*.test.ts": "typescript"
+  },
+  "_comment_cucumber": "=== Cucumber/Gherkin Configuration - Co-Located Module Architecture ===",
+  "cucumberautocomplete.steps": [
+    "tests/*/features/steps/*.ts",
+    "tests/support/step_definitions/*.ts"
+  ],
+  "cucumberautocomplete.syncfeatures": "tests/**/*.feature",
+  "cucumberautocomplete.strictGherkinCompletion": false,
+  "cucumberautocomplete.smartSnippets": true,
+  "cucumber.features": [
+    "tests/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "tests/*/features/steps",
+    "tests/support/step_definitions"
+  ],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "testing.automaticallyOpenTestResults": "neverOpen"
+}

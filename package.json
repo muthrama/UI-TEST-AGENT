@@ -1,0 +1,43 @@
+{
+  "name": "playwright-ai-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable Playwright + AI agent template for planning, generation, healing, and test execution",
+  "main": "index.js",
+  "scripts": {
+    "help": "node -e \"console.log('Commands: npm run setup:project, npm run setup:full, npm run setup:validate, npm run test, npm run test:quick, npm run test:sample, npm run test:debug, npm run test:ui, npm run report, npm run validate:all, npm run agents:list, npm run docs:help')\"",
+    "setup:project": "npm install && npx playwright install",
+    "setup:full": "npm run setup:project && npm run setup:validate",
+    "setup:validate": "node scripts/validate-template.js",
+    "validate:all": "node scripts/validate-template.js",
+    "validate:docs": "node scripts/validate-template.js --docs",
+    "validate:agents": "node scripts/validate-template.js --agents",
+    "validate:mcp": "node scripts/validate-template.js --mcp",
+    "validate:its": "node scripts/validate-template.js --agents --docs",
+    "verify:architecture": "npm run validate:all && npm run validate:agents && npm run validate:its && npm run test:sample",
+    "test": "playwright test --reporter=html",
+    "test:quick": "playwright test --reporter=line",
+    "test:sample": "playwright test tests/sample/sample.spec.ts --reporter=line",
+    "test:file": "node -e \"console.log('Usage: npm run test:file -- path/to/spec.spec.ts')\"",
+    "test:suite": "node -e \"console.log('Usage: npm run test:suite -- \"TS-01\" or a test glob')\"",
+    "test:case": "node -e \"console.log('Usage: npm run test:case -- \"TS-01-TC-01\" or a test title fragment')\"",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "report:open": "npm run report",
+    "reports:clean": "node scripts/cleanup-reports.js",
+    "reports:latest-only": "npm run reports:clean",
+    "plan:create": "node -e \"console.log('Create a plan file under specs/ and ask Project-Test-Planner to expand it.')\"",
+    "agents:list": "node -e \"console.log(['Project-Test-Planner','Project-Test-Generator','Project-Test-Healer','Project-Test-Runner','Project-Test-Runner-No-Tokens','Project-Test-Analyst'].join('\\n'))\"",
+    "agents:help": "node -e \"console.log('Use Project-Test-Planner for scenarios, Generator for code, Healer for fixes, Runner for execution, Runner-No-Tokens for fast local runs, and Analyst for read-only analysis.')\"",
+    "docs:help": "node -e \"console.log('Read docs/README.md, docs/architecture/README.md, docs/architecture/SYSTEM-OVERVIEW.md, docs/architecture/AGENT-ARCHITECTURE.md, docs/agents/README.md, docs/setup.md, docs/commands.md, docs/agents.md, docs/testing.md, docs/reporting.md, docs/presentation.md, docs/auth-session.md, docs/mcp.md')\""
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.56",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
